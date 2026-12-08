@@ -16,6 +16,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "debugpy>=1.8.22",
     "pre-commit>=4.7.0",
     "ruff>=0.17.6",
 ]
@@ -23,6 +24,10 @@ dev = [
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+
+[[tool.uv.index]]
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]

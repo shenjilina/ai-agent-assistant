@@ -1,28 +1,19 @@
 import os
 
 from dotenv import load_dotenv
-
-from langchain_openai import ChatOpenAI
 from langchain_core.prompts import ChatPromptTemplate
-
-from pydantic import BaseModel, Field
-
+from langchain_openai import ChatOpenAI
+from pydantic import SecretStr
 
 load_dotenv()
 
-class Task(BaseModel):
-    title: str = Field(description="任务标题")
-    priority: str = Field(description="任务优先级")
-    description: str = Field(description="任务描述")
-
-
 model = ChatOpenAI(
-    model=os.getenv("MODEL_NAME"),
+    model=os.getenv("MODEL_NAME", ""),
     base_url=os.getenv("OPENAI_BASE_URL"),
-    api_key=os.getenv("OPENAI_API_KEY"),
+    api_key=(SecretStr(key) if (key := os.getenv("OPENAI_API_KEY")) else None),
     temperature=0,
+    streaming=True,
 )
-structured_model = model.with_structured_output(Task)
 
 prompt = ChatPromptTemplate.from_messages(
     [
@@ -31,14 +22,17 @@ prompt = ChatPromptTemplate.from_messages(
     ]
 )
 
-chain = prompt | structured_model
+chain = prompt | model
 
+print("开始流式输出...\n")
 
-response = chain.invoke(
+for chunk in chain.stream(
     {
         "question": "解释什么是装饰器",
         "role": "Python 开发工程师",
     }
-)
+):
+    if chunk.content:
+        print(chunk.content, end="", flush=True)
 
-print(response.model_dump())
+print("\n\n完成")
