@@ -10,6 +10,21 @@
       "python": "${workspaceFolder}/.venv/Scripts/python.exe",
       "console": "integratedTerminal",
       "justMyCode": true
+    },
+    {
+      "name": "Day08 search_agent (debug)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/day08/search_agent.py",
+      "args": ["Qwen 最新的模版版本号？"],
+      "cwd": "${workspaceFolder}",
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "console": "internalConsole",
+      "justMyCode": false,
+      "pythonArgs": ["-Xfrozen_modules=off"],
+      "env": {
+        "PYDEVD_DISABLE_FILE_VALIDATION": "1"
+      }
     }
   ]
 }
