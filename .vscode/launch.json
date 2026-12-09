@@ -12,10 +12,10 @@
       "justMyCode": true
     },
     {
-      "name": "Day08 search_agent (debug)",
+      "name": "Week02 search_agent (debug)",
       "type": "debugpy",
       "request": "launch",
-      "program": "${workspaceFolder}/day08/search_agent.py",
+      "program": "${workspaceFolder}/week02/search_agent.py",
       "args": ["Qwen 最新的模版版本号？"],
       "cwd": "${workspaceFolder}",
       "python": "${workspaceFolder}/.venv/Scripts/python.exe",
